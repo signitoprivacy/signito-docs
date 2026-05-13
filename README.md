@@ -1,8 +1,9 @@
 # signito-docs
 
+**Website:** [signito.org](https://signito.org)
+
 Signito Protocol Documentation — React + Vite site covering the full architecture, API reference, and developer guides.
 
-**Live:** [docs.signito.org](https://docs.signito.org)  
 **App:** [app.signito.org](https://app.signito.org)
 
 ---
