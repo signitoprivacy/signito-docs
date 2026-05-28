@@ -1,72 +1,172 @@
-import { motion } from "framer-motion";
+import { PageHeader, NextPage } from "@/components/DocComponents";
+import { Link } from "wouter";
 
 export default function OverviewPage() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="flex flex-col gap-8"
-    >
+    <div className="flex flex-col gap-10">
+      <PageHeader
+        breadcrumb="Introduction"
+        title="What is Signito"
+        subtitle="Signito is a non-custodial transaction privacy protocol on Solana and Base. It shields assets, severs the link between senders and receivers, and lets you sign vouchers offline without ever exposing your wallet identity."
+      />
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          {
+            tag: "01 / Shielded Vault",
+            title: "OTS Protocol Vault",
+            body: "Shield SPL tokens behind a PBKDF2 hash chain. Every withdrawal consumes one one-time signature. A compromised private key alone cannot move funds.",
+            href: "/quick-start/safevault",
+          },
+          {
+            tag: "02 / StealthSend",
+            title: "ZK Privacy Transfer",
+            body: "Deposit into a shared pool and withdraw to any wallet using a Groth16 proof generated in-browser. No on-chain link between sender and receiver.",
+            href: "/quick-start/stealthsend",
+          },
+          {
+            tag: "03 / AirSign",
+            title: "Offline Voucher Signing",
+            body: "Create Ed25519-signed token vouchers and deliver them via QR code. The recipient claims on-chain when ready. The sender does not need to be present.",
+            href: "/quick-start/airsign",
+          },
+        ].map((f) => (
+          <a
+            key={f.tag}
+            href={f.href}
+            className="border border-border bg-card p-6 flex flex-col gap-3 hover:border-primary transition-colors group"
+          >
+            <div className="text-xs font-['JetBrains_Mono'] text-primary uppercase tracking-widest">
+              {f.tag}
+            </div>
+            <h3 className="font-['Space_Grotesk'] text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+              {f.title}
+            </h3>
+            <p className="text-muted-foreground text-sm leading-relaxed flex-1">
+              {f.body}
+            </p>
+            <div className="text-xs font-['JetBrains_Mono'] text-primary mt-1">
+              Read guide →
+            </div>
+          </a>
+        ))}
+      </div>
+
       <div>
-        <div className="text-primary font-mono text-sm mb-4">SIGNITO PROTOCOL</div>
-        <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tight mb-6">What is Signito</h1>
-        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
-          Signito is a non-custodial transaction privacy protocol on Solana. It enables private transactions through three mechanisms: SafeVault (OTS Protocol), ZK privacy pools (StealthSend), and offline voucher signing (AirSign).
+        <h2 className="font-['Space_Grotesk'] text-2xl font-bold text-foreground border-b border-border pb-3 mb-6">
+          Architecture Overview
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            {
+              label: "Client",
+              points: [
+                "PBKDF2 hash chain derivation (in-browser, never transmitted)",
+                "Groth16 proof generation via snarkjs",
+                "Ed25519 voucher signing for AirSign",
+                "Vault code never leaves the browser",
+              ],
+            },
+            {
+              label: "SignitoRelay",
+              points: [
+                "OTS chain tip storage and SHA-256 verification",
+                "Gasless transaction relay (acts as fee payer)",
+                "RPC proxy keeps Helius API key server-side",
+                "Rate limit: 10 relayed TX per wallet per hour",
+                "0.15% protocol fee deducted on-chain per withdrawal",
+              ],
+            },
+            {
+              label: "On-Chain Programs",
+              points: [
+                "signito_vault: OTS vault program",
+                "signito_zk: Groth16 privacy pool",
+                "signito_token: sToken (SPL Token-2022 NonTransferable)",
+                "All PDAs are program-owned and non-custodial",
+              ],
+            },
+            {
+              label: "Privacy Guarantees",
+              points: [
+                "No IP logging for relay operations",
+                "No link between depositor and withdrawer",
+                "Zero server-side knowledge of vault code",
+                "private_send instruction has NO owner wallet in accounts",
+              ],
+            },
+          ].map((box) => (
+            <div key={box.label} className="border border-border bg-card p-5">
+              <div className="text-xs font-['JetBrains_Mono'] text-primary uppercase tracking-widest mb-3">
+                {box.label}
+              </div>
+              <ul className="flex flex-col gap-2">
+                {box.points.map((p) => (
+                  <li key={p} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <span className="text-primary mt-0.5 shrink-0">-</span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="border-l-4 border-primary bg-primary/5 pl-5 py-4 pr-5">
+        <div className="text-xs font-['JetBrains_Mono'] text-primary uppercase tracking-widest mb-2">
+          Current Status
+        </div>
+        <h3 className="font-['Space_Grotesk'] font-bold text-foreground mb-2">
+          Live on Solana Mainnet and Base Sepolia Testnet.
+        </h3>
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          The Solana program is deployed on mainnet, OtterSec verified, and open source. The Base chain contracts (ShieldedETH and SignitoPool) are deployed and verified on Base Sepolia. Full shield and unshield e2e tests have been confirmed on both chains. Base mainnet deployment is planned after the testnet phase.
         </p>
       </div>
 
-      <div className="space-y-6 mt-4">
-        <h2 className="text-2xl font-heading font-bold border-b border-border pb-2">Three Features</h2>
-
+      <div>
+        <h2 className="font-['Space_Grotesk'] text-2xl font-bold text-foreground border-b border-border pb-3 mb-6">
+          Chain Roadmap
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="border border-border bg-card p-6 flex flex-col gap-3">
-            <h3 className="font-heading text-xl font-bold">SafeVault</h3>
-            <div className="text-sm font-mono text-muted-foreground mb-1">OTS Protocol Vault</div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Uses the OTS Protocol with PBKDF2-derived one-time signatures to shield and unshield SPL tokens securely.
-            </p>
-          </div>
-
-          <div className="border border-border bg-card p-6 flex flex-col gap-3">
-            <h3 className="font-heading text-xl font-bold">StealthSend</h3>
-            <div className="text-sm font-mono text-muted-foreground mb-1">ZK Privacy Transfer</div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Uses Groth16 ZK proofs generated in-browser via snarkjs to enable anonymous pool deposits and withdrawals through SignitoRelay.
-            </p>
-          </div>
-
-          <div className="border border-border bg-card p-6 flex flex-col gap-3">
-            <h3 className="font-heading text-xl font-bold">AirSign</h3>
-            <div className="text-sm font-mono text-muted-foreground mb-1">Offline Voucher Signing</div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Creates Ed25519-signed vouchers for offline-first token transfers via QR codes.
-            </p>
-          </div>
+          {[
+            {
+              status: "LIVE",
+              chain: "Solana Mainnet",
+              detail: "Full SafeVault, StealthSend, and AirSign. OtterSec verified. Program ID: HyciDEYB9hXdmmLMexTHv2QYDaJmuZr1AF7sipBbVLLH",
+            },
+            {
+              status: "TESTNET",
+              chain: "Base (Sepolia)",
+              detail: "SafeVault OTS vault live on Base Sepolia. ShieldedETH and SignitoPool contracts deployed and source-verified on Basescan. Base mainnet deployment planned.",
+            },
+            {
+              status: "PLANNED",
+              chain: "Ethereum, BNB Chain, and more",
+              detail: "EVM-compatible chains share the same SignitoPool contract architecture. Deployments to Ethereum mainnet, BNB Chain, and other EVM networks are on the roadmap.",
+            },
+          ].map((row) => (
+            <div key={row.chain} className="border border-border bg-card p-5 flex flex-col gap-3">
+              <div className={`text-xs font-['JetBrains_Mono'] uppercase tracking-widest ${row.status === "LIVE" ? "text-primary" : row.status === "TESTNET" ? "text-yellow-600" : "text-muted-foreground"}`}>
+                {row.status}
+              </div>
+              <div className="font-['Space_Grotesk'] font-bold text-foreground text-base">
+                {row.chain}
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed flex-1">
+                {row.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="space-y-6 mt-8">
-        <h2 className="text-2xl font-heading font-bold border-b border-border pb-2">How privacy works</h2>
-        <div className="prose prose-invert max-w-none text-muted-foreground">
-          <p className="leading-relaxed">
-            Signito employs a fully non-custodial model. Funds are held in program-derived addresses (PDAs) where only valid cryptographic proofs or signature chains can authorize movement.
-          </p>
-          <ul className="space-y-4 mt-4 list-disc pl-5">
-            <li><strong className="text-foreground">Vault Codes:</strong> Users derive one-time signatures locally via the OTS Protocol using a personal vault code. This code acts as the seed material for all operations. It never leaves the browser.</li>
-            <li><strong className="text-foreground">ZK Commitments:</strong> To sever the link between sender and receiver, Signito utilizes a commitment/nullifier scheme. Deposits create a commitment in the pool, and withdrawals consume it via a ZK-SNARK proof without revealing the original depositor.</li>
-            <li><strong className="text-foreground">Relay Network:</strong> SignitoRelay broadcasts transactions on behalf of users, paying gas fees and ensuring the withdrawing wallet does not need prior funding, preserving full anonymity.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="mt-8 border border-primary/30 bg-primary/5 p-6 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
-        <h2 className="text-lg font-heading font-bold mb-2">Current Status</h2>
-        <p className="text-muted-foreground">
-          Signito programs are in active development and pending deployment to Solana Mainnet. The API, relay infrastructure, and OTS vault logic are fully operational. On-chain execution of shield/unshield/claim transactions will be enabled once the programs pass audit and deploy.
-        </p>
-      </div>
-    </motion.div>
+      <NextPage
+        href="/overview/features"
+        label="Core Features"
+        description="Deep dive into Shielded Vault, StealthSend, and AirSign"
+      />
+    </div>
   );
 }

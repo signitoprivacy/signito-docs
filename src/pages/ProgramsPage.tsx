@@ -1,70 +1,87 @@
-import { motion } from "framer-motion";
+import { PageHeader, NextPage } from "@/components/DocComponents";
 
 export default function ProgramsPage() {
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="flex flex-col gap-8"
-    >
+    <div className="flex flex-col gap-10">
+      <PageHeader
+        breadcrumb="Programs"
+        title="On-Chain Programs"
+        subtitle="Signito is composed of three Solana programs written in Anchor. All are deployed and operational."
+      />
+
+      {/* Deployment info */}
+      <div className="border border-border bg-card p-6">
+        <div className="text-xs font-['JetBrains_Mono'] text-muted-foreground uppercase tracking-widest mb-4">Deployment</div>
+        <div className="flex flex-col gap-3 text-sm font-['JetBrains_Mono']">
+          {[
+            { label: "Program ID", value: "HyciDEYB9hXdmmLMexTHv2QYDaJmuZr1AF7sipBbVLLH", accent: true },
+            { label: "Pool PDA", value: "2vtb8aKBF1LjMoKBY8ihtFLnB9wfcwSXNw6kTRSNgi6L", accent: true },
+            { label: "sSOL Mint", value: "B6CmtJ8VUeWYwqK8jnEBQGZVweBqBtNxdKBG8n2p4yLw", accent: true },
+            { label: "Network", value: "Solana Mainnet" },
+          ].map((row) => (
+            <div key={row.label} className="flex items-start gap-4">
+              <span className="text-muted-foreground shrink-0 w-28">{row.label}</span>
+              <code className={`text-xs break-all ${row.accent ? "text-primary" : "text-foreground"}`}>{row.value}</code>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Program cards */}
       <div>
-        <div className="text-primary font-mono text-sm mb-4">TECHNICAL REFERENCE</div>
-        <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tight mb-6">Programs</h1>
-        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
-          The Signito protocol is composed of three core Solana programs.
-        </p>
-      </div>
-
-      <div className="space-y-8 mt-4">
-        <div className="border border-border bg-card p-6 flex flex-col gap-4">
-          <div className="flex justify-between items-start">
-            <h2 className="font-mono text-xl font-bold text-foreground">signito_vault</h2>
-            <span className="px-2 py-1 text-xs font-mono border border-primary text-primary">Live on Mainnet</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-2">
-            <div className="md:col-span-1 text-sm font-bold text-muted-foreground uppercase tracking-wider">Purpose</div>
-            <div className="md:col-span-3 text-muted-foreground">Manages OTS Protocol vaults for SPL token deposits and withdrawals</div>
-            
-            <div className="md:col-span-1 text-sm font-bold text-muted-foreground uppercase tracking-wider">Instructions</div>
-            <div className="md:col-span-3 font-mono text-sm text-foreground">deposit, withdraw, transfer (commit/reveal), refillChain</div>
-            
-            <div className="md:col-span-1 text-sm font-bold text-muted-foreground uppercase tracking-wider">Concept</div>
-            <div className="md:col-span-3 text-muted-foreground">PBKDF2 hash chain, each withdrawal consumes one OTS</div>
-          </div>
-        </div>
-
-        <div className="border border-border bg-card p-6 flex flex-col gap-4">
-          <div className="flex justify-between items-start">
-            <h2 className="font-mono text-xl font-bold text-foreground">signito_zk</h2>
-            <span className="px-2 py-1 text-xs font-mono border border-primary text-primary">Live on Mainnet</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-2">
-            <div className="md:col-span-1 text-sm font-bold text-muted-foreground uppercase tracking-wider">Purpose</div>
-            <div className="md:col-span-3 text-muted-foreground">Manages ZK privacy pool with Groth16 proof verification</div>
-            
-            <div className="md:col-span-1 text-sm font-bold text-muted-foreground uppercase tracking-wider">Instructions</div>
-            <div className="md:col-span-3 font-mono text-sm text-foreground">shield (deposit to pool), unshield (withdraw with proof)</div>
-            
-            <div className="md:col-span-1 text-sm font-bold text-muted-foreground uppercase tracking-wider">Circuit</div>
-            <div className="md:col-span-3 text-muted-foreground">Groth16 circuit for commitment/nullifier scheme</div>
-          </div>
-        </div>
-
-        <div className="border border-border bg-card p-6 flex flex-col gap-4">
-          <div className="flex justify-between items-start">
-            <h2 className="font-mono text-xl font-bold text-foreground">signito_token</h2>
-            <span className="px-2 py-1 text-xs font-mono border border-primary text-primary">Live on Mainnet</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-2">
-            <div className="md:col-span-1 text-sm font-bold text-muted-foreground uppercase tracking-wider">Purpose</div>
-            <div className="md:col-span-3 text-muted-foreground">Mints non-transferable sToken receipts using SPL Token-2022 NonTransferable extension</div>
-            
-            <div className="md:col-span-1 text-sm font-bold text-muted-foreground uppercase tracking-wider">Naming</div>
-            <div className="md:col-span-3 font-mono text-sm text-foreground">s prefix (sSOL, sUSDC)</div>
-          </div>
+        <h2 className="font-['Space_Grotesk'] text-2xl font-bold text-foreground border-b border-border pb-3 mb-6">Programs</h2>
+        <div className="flex flex-col gap-4">
+          {[
+            {
+              href: "/programs/vault",
+              name: "signito_vault",
+              tag: "OTS Protocol",
+              desc: "Manages Shielded Vault PDAs for SPL token deposits and withdrawals. Each withdrawal requires a valid OTS pre-image verified against a SHA-256 chain tip.",
+              instructions: ["deposit", "withdraw", "transfer_commit", "transfer_reveal", "refill_chain"],
+            },
+            {
+              href: "/programs/zk",
+              name: "signito_zk",
+              tag: "ZK Privacy Pool",
+              desc: "Manages the StealthSend pool. Accepts Pedersen commitments on deposit, verifies Groth16 proofs on withdrawal, and records nullifier hashes to prevent double-spend.",
+              instructions: ["shield", "unshield", "private_send"],
+            },
+            {
+              href: "/programs/token",
+              name: "signito_token",
+              tag: "SPL Token-2022",
+              desc: "Mints non-transferable sToken and aToken receipts using the SPL Token-2022 NonTransferable extension. sTokens represent shielded balances.",
+              instructions: ["mint_stoken", "burn_stoken", "mint_atoken", "burn_atoken"],
+            },
+          ].map((prog) => (
+            <a
+              key={prog.href}
+              href={prog.href}
+              className="group border border-border bg-card p-6 hover:border-primary transition-colors"
+            >
+              <div className="flex items-start justify-between gap-4 mb-3">
+                <div>
+                  <code className="font-['JetBrains_Mono'] text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                    {prog.name}
+                  </code>
+                  <span className="ml-3 text-xs font-['JetBrains_Mono'] text-muted-foreground">{prog.tag}</span>
+                </div>
+                <span className="text-xs font-['JetBrains_Mono'] border border-primary text-primary px-2 py-0.5 shrink-0">DEPLOYED</span>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4">{prog.desc}</p>
+              <div className="flex flex-wrap gap-2">
+                {prog.instructions.map((ins) => (
+                  <code key={ins} className="font-['JetBrains_Mono'] text-xs border border-border px-2 py-0.5 text-muted-foreground">
+                    {ins}
+                  </code>
+                ))}
+              </div>
+            </a>
+          ))}
         </div>
       </div>
-    </motion.div>
+
+      <NextPage href="/programs/vault" label="signito_vault" description="Instructions, accounts, and security properties of the OTS vault program" />
+    </div>
   );
 }
