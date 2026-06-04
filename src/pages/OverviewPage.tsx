@@ -118,10 +118,10 @@ export default function OverviewPage() {
           Current Status
         </div>
         <h3 className="font-['Space_Grotesk'] font-bold text-foreground mb-2">
-          Live on Solana Mainnet and Base Sepolia Testnet.
+          Live on Solana Mainnet and Base Mainnet.
         </h3>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          The Solana program is deployed on mainnet, OtterSec verified, and open source. The Base chain contracts (ShieldedETH and SignitoPool) are deployed and verified on Base Sepolia. Full shield and unshield e2e tests have been confirmed on both chains. Base mainnet deployment is planned after the testnet phase.
+          The Solana program is deployed on mainnet, OtterSec verified, and open source. The Base chain contracts (ShieldedETH and SignitoPool v2.1.0) are deployed and source-verified on Base mainnet. Full shield, unshield, ZK-send, and vault code change tests have been confirmed on both chains with real on-chain transactions.
         </p>
       </div>
 
@@ -137,9 +137,9 @@ export default function OverviewPage() {
               detail: "Full SafeVault, StealthSend, and AirSign. OtterSec verified. Program ID: HyciDEYB9hXdmmLMexTHv2QYDaJmuZr1AF7sipBbVLLH",
             },
             {
-              status: "TESTNET",
-              chain: "Base (Sepolia)",
-              detail: "SafeVault OTS vault live on Base Sepolia. ShieldedETH and SignitoPool contracts deployed and source-verified on Basescan. Base mainnet deployment planned.",
+              status: "LIVE",
+              chain: "Base Mainnet",
+              detail: "SafeVault OTS vault live on Base mainnet. SignitoPool v2.1.0 (0x949AFBF896b161b5d1E40FD77a4d32D0e427685d) and ShieldedETH sETH (0x78decA117eC6DAD3384E7a574F300edef5434688) deployed and source-verified on Basescan.",
             },
             {
               status: "PLANNED",

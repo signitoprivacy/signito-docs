@@ -84,15 +84,15 @@ const FAQS = [
     items: [
       {
         q: "Which chains does Signito support?",
-        a: "Signito is live on Solana Mainnet with full SafeVault, StealthSend, and AirSign support. The Base chain contracts are deployed and verified on Base Sepolia testnet. Base mainnet deployment is planned after the testnet phase. Ethereum mainnet, BNB Chain, and other EVM-compatible networks are on the roadmap.",
+        a: "Signito is live on Solana Mainnet and Base Mainnet. Solana supports full SafeVault, StealthSend, and AirSign. Base mainnet runs SafeVault with SignitoPool v2.1.0 (0x949AFBF896b161b5d1E40FD77a4d32D0e427685d) and ShieldedETH sETH (0x78decA117eC6DAD3384E7a574F300edef5434688), both source-verified on Basescan. Ethereum mainnet, BNB Chain, and other EVM-compatible networks are on the roadmap.",
       },
       {
         q: "How does the Base chain implementation differ from Solana?",
         a: "The Base implementation uses two EVM contracts: ShieldedETH (an ERC-20 sToken) and SignitoPool (the OTS vault). The privacy mechanism is the same: shield sends ETH to the pool and mints shETH to a private stokenAddress, and withdrawal is split across two separate relayer transactions (burnAndQueue and processQueue) that share zero on-chain accounts. The OTS chain uses keccak256 instead of SHA-256 since keccak is native to the EVM.",
       },
       {
-        q: "Will Base mainnet use Flashbots?",
-        a: "Yes. On Base mainnet, all relayer transactions will be submitted through Flashbots Protect with hint=none. This keeps the burnAndQueue and processQueue transactions out of the public mempool entirely, preventing timing correlation even before they confirm.",
+        q: "Does Base mainnet use Flashbots?",
+        a: "Yes. On Base mainnet, all relayer write transactions are submitted through Flashbots Protect with hint=none. This keeps the burnAndQueue and processQueue transactions out of the public mempool entirely, preventing timing correlation before they confirm.",
       },
       {
         q: "Can I use the same vault code across Solana and Base?",
