@@ -1,29 +1,15 @@
-# signito-docs
+# Signito Docs
 
-**Website:** [signito.org](https://signito.org)
+Public documentation for Signito privacy operations across Solana, Base, and Ethereum.
 
-Signito Protocol Documentation -- React + Vite site covering architecture, API reference, developer guides, and program details.
+## Coverage
 
-**App:** [app.signito.org](https://app.signito.org)
+* Standard Signito flow
+* Opt in Private Execution for Base and Ethereum
+* Privacy set readiness and relayer funded decoy preparation
+* Pending receipt recovery and transaction reconciliation
+* Public developer integration guidance
 
----
+## Development
 
-## Contents
-
-| Section | Pages |
-|---|---|
-| Overview | Protocol architecture, trust model, features |
-| Quick Start | Connect wallet, shield, withdraw |
-| Programs | On-chain instructions, PDAs, token program, ZK |
-| API Reference | Vault, Stealth, AirSign, Relay, RPC, Portfolio, Health |
-| Integrate | SDK, CPI, relay integration |
-| Guides | SafeVault, StealthSend, AirSign walkthroughs |
-| Security | Threat model, privacy guarantees |
-| FAQ | Common questions |
-
-## Stack
-
-- React 18, Vite, TypeScript 5.9
-- Tailwind CSS v4
-- wouter routing
-- framer-motion
+Install workspace dependencies and run typecheck before publishing documentation updates. Do not include keys, operator environment values, internal workspace files, or deployment evidence.

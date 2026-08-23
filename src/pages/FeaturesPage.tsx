@@ -6,7 +6,7 @@ export default function FeaturesPage() {
       <PageHeader
         breadcrumb="Introduction"
         title="Core Features"
-        subtitle="Signito combines three independent privacy mechanisms on Solana. Each addresses a distinct threat model and can be used independently."
+        subtitle="Signito combines independent privacy and transaction-security mechanisms across Solana and Base. Each addresses a distinct threat model and can be used independently."
       />
 
       {/* Shielded Vault */}
